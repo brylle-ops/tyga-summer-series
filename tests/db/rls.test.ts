@@ -24,6 +24,8 @@ describe("row level security", () => {
   });
 
   it("members can save their singlet and goal", async () => {
+    // The real singlets_open() has a 1 Dec 2026 cutoff; pin it open so this test doesn't depend on today's date.
+    await asService(db, `create or replace function singlets_open() returns boolean language sql stable as $$ select true $$`);
     await asUser(db, A, `update registrations set colour='cream', size='M' where profile_id=$1`, [A]);
     await asUser(db, A, `update profiles set goal='Keep my strength', first_name='Jess' where id=$1`, [A]);
     expect(await asService(db, `select colour, size from registrations where profile_id=$1`, [A])).toEqual([{ colour: "cream", size: "M" }]);

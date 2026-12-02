@@ -1,6 +1,7 @@
 import { Icon } from "@/components/Icons";
 import { Screen, TopNav } from "@/components/ui";
 import { OVERVIEW_ROWS } from "@/lib/content";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember, supabaseReady } from "@/lib/session";
 
 export const metadata = { title: "Series Overview · TYGA Summer Series" };
@@ -10,7 +11,7 @@ export default async function Overview() {
   const signed = supabaseReady() && Boolean(await getCurrentMember());
   return (
     <Screen tabs={signed} className="sand">
-      <TopNav title="Series Overview" back={signed ? "/more" : "/join/singlet"} />
+      <TopNav title="Series Overview" back={signed ? "/more" : SINGLET_ENABLED ? "/join/singlet" : "/"} />
       <div className="sheet">
         {OVERVIEW_ROWS.map((r) => (
           <div key={r.title} className="srow">

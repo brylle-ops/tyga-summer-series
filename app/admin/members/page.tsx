@@ -3,6 +3,7 @@ import { WithPhoto } from "@/components/Avatar";
 import { avatarUrls } from "@/lib/avatars";
 import { redirect } from "next/navigation";
 import { Pill, Wordmark } from "@/components/ui";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { memberList } from "@/lib/member-list";
 import { fetchAll } from "@/lib/paging";
 import { COUNTED, memberStats, sessionDaysByWeek, type Mission } from "@/lib/series";
@@ -46,7 +47,7 @@ export default async function Members({ searchParams }: { searchParams: Promise<
           <div className="li" style={{ gap: 8, flexWrap: "wrap" }}>
             <Pill>{profiles.length} signed up</Pill>
             <Pill>{profiles.filter((p) => p.first_name).length} named</Pill>
-            <Pill>{regs.filter((r) => r.payment_status === "paid").length} singlets paid</Pill>
+            {SINGLET_ENABLED && <Pill>{regs.filter((r) => r.payment_status === "paid").length} singlets paid</Pill>}
           </div>
         </div>
         <form className="li" style={{ gap: 8, margin: "4px 0 12px" }}>

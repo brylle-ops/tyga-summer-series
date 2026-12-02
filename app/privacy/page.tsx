@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Screen, TopNav } from "@/components/ui";
+import { SINGLET_ENABLED } from "@/lib/features";
 
 export const metadata: Metadata = { title: "Privacy · TYGA Summer Series" };
 
@@ -22,8 +23,8 @@ export default function Privacy() {
         <h2>What we collect</h2>
         <ul>
           <li><b>Your details:</b> email, first and last name, and (for Yard members) the mobile number on your membership.</li>
-          <li><b>Your Summer Series choices:</b> your goal, singlet fit, colour and size, and when you accepted the terms.</li>
-          <li><b>Your payment record:</b> whether you&apos;ve paid for a singlet, the amount, the date and Square&apos;s payment reference. <b>We never see or store your card details</b> — payment is handled entirely by Square.</li>
+          <li><b>Your Summer Series choices:</b> your goal{SINGLET_ENABLED ? ", singlet fit, colour and size, and when you accepted the terms" : ""}.</li>
+          {SINGLET_ENABLED && <li><b>Your payment record:</b> whether you&apos;ve paid for a singlet, the amount, the date and Square&apos;s payment reference. <b>We never see or store your card details</b> — payment is handled entirely by Square.</li>}
           <li><b>Sign-in records:</b> when you sign in, and sign-in attempts, to keep accounts secure.</li>
           <li><b>Member list:</b> if your email is on the gym&apos;s member list (from our booking system), we use it only to fill in your name and mobile number. Anyone can use the app.</li>
           <li><b>During the series:</b> the sessions and workouts you log, points, missions (and any proof photos you attach), perks and Holiday Mode dates you set.</li>
@@ -32,8 +33,8 @@ export default function Privacy() {
 
         <h2>Why we use it</h2>
         <ul>
-          <li>To sign you in and, if you order one, take payment for your singlet.</li>
-          <li>To order and hand out your singlet.</li>
+          <li>{SINGLET_ENABLED ? "To sign you in and, if you order one, take payment for your singlet." : "To sign you in."}</li>
+          {SINGLET_ENABLED && <li>To order and hand out your singlet.</li>}
           <li>To run the series: points, levels, missions, perks, prize draws and the leaderboard.</li>
           <li>For staff to check in with members who might need a hand staying on track.</li>
         </ul>
@@ -43,9 +44,9 @@ export default function Privacy() {
         <ul>
           <li><b>You</b> can see your own details. Other members can&apos;t.</li>
           <li><b>The leaderboard</b> shows only your first name and last initial, your points, and your profile photo if you added one.</li>
-          <li><b>Yard staff</b> running the series can see registrations, payments, singlet orders and your mobile number (to contact you about the series).</li>
+          <li><b>Yard staff</b> running the series can see {SINGLET_ENABLED ? "registrations, payments, singlet orders" : "registrations"} and your mobile number (to contact you about the series).</li>
           <li><b>Service providers</b> who run the app for us: Supabase (database and sign-in), Vercel (hosting), Square (payments) and our email provider (sign-in emails). Some of them may store data outside Australia. They only process it to provide their service.</li>
-          <li>Our singlet supplier receives size totals only, never names.</li>
+          {SINGLET_ENABLED && <li>Our singlet supplier receives size totals only, never names.</li>}
         </ul>
 
         <h2>How long we keep it</h2>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import AutoRefresh from "@/components/AutoRefresh";
 import { Screen, TopNav } from "@/components/ui";
 import { me as example } from "@/lib/mock-data";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember, supabaseReady } from "@/lib/session";
 import { singletLabel } from "@/lib/singlet";
 
@@ -12,6 +13,8 @@ export default async function Confirmed() {
   if (supabaseReady() && !member) redirect("/login?next=/join/confirmed");
   const reg = member?.registration;
   const status = member ? reg?.payment_status ?? "unpaid" : "paid"; // example mode shows the paid view
+  // Singlet off: only people who already ordered (or were refunded) can still see their order page.
+  if (!SINGLET_ENABLED && member && (status === "unpaid" || status === "refunded")) redirect("/home");
 
   if (status === "pending") {
     return (

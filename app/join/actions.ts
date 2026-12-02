@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember, supabaseReady } from "@/lib/session";
 import { isGoal, parseSingletInput } from "@/lib/singlet";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -32,6 +33,7 @@ export async function saveGoal(formData: FormData) {
 }
 
 export async function saveSinglet(formData: FormData) {
+  if (!SINGLET_ENABLED) redirect("/"); // singlet is off while the series is free to join
   // Keep their picks through sign-in so they land back on the same selection.
   const picks = new URLSearchParams();
   for (const k of ["fit", "colour", "size"]) picks.set(k, String(formData.get(k) ?? "").slice(0, 10));

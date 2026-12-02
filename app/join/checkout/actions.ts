@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { checkoutBlocker, paymentNote } from "@/lib/checkout";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember, supabaseReady } from "@/lib/session";
 import { createSummerSeriesCheckout, SquareConfigError } from "@/lib/square";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -14,6 +15,7 @@ const BLOCKER_TO: Record<string, string> = {
 // "Pay $15" → create a Square checkout page with the member's real details → send them there.
 // Square sends them back to /join/confirmed; the webhook marks them paid.
 export async function startCheckout(formData: FormData) {
+  if (!SINGLET_ENABLED) redirect("/"); // no payments while the series is free to join
   if (formData.get("terms") !== "on") redirect("/join/checkout?error=terms");
 
   let note = "TYGA Summer Series singlet";

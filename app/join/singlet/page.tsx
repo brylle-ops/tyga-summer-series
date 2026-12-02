@@ -1,5 +1,7 @@
 import SingletProduct from "@/components/SingletProduct";
 import { Screen, TopNav } from "@/components/ui";
+import { redirect } from "next/navigation";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember } from "@/lib/session";
 import { toUiFit } from "@/lib/singlet";
 
@@ -14,6 +16,7 @@ const pick = <T extends string>(list: readonly T[], v?: string) => list.find((x)
 
 // Singlet product page. Anyone can browse; signing in happens when they go to checkout.
 export default async function Singlet({ searchParams }: { searchParams: Promise<{ error?: string; fit?: string; colour?: string; size?: string }> }) {
+  if (!SINGLET_ENABLED) redirect("/"); // singlet is off while the series is free to join
   const q = await searchParams;
   const me = await getCurrentMember();
   const reg = me?.registration;

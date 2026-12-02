@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/Icons";
 import { Screen, TopNav } from "@/components/ui";
 import ViewSwitch from "@/components/ViewSwitch";
 import { signOut } from "@/app/join/sign-in/actions";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember, supabaseReady } from "@/lib/session";
 import { setAvatar } from "@/app/series/actions";
 import { avatarUrls } from "@/lib/avatars";
@@ -11,12 +12,12 @@ import Avatar from "@/components/Avatar";
 import AvatarInput from "@/components/AvatarInput";
 
 const ROWS: { href: string; icon: IconName; title: string; note: string }[] = [
-  { href: "/series", icon: "sun", title: "Summer Series", note: "The singlet, details and rules" },
+  { href: "/series", icon: "sun", title: "Summer Series", note: SINGLET_ENABLED ? "The singlet, details and rules" : "Details and rules" },
   { href: "/log", icon: "plus", title: "Log today", note: "Tick off what you did" },
   { href: "/activity", icon: "run", title: "My activity", note: "Your week and history" },
   { href: "/holiday", icon: "plane", title: "Holiday Mode", note: "Training away from The Yard?" },
   { href: "/nutrition", icon: "bowl", title: "Recipes", note: "Yard Fuel recipes and meal plan" },
-  { href: "/shop", icon: "shirt", title: "Shop", note: "The Summer Series singlet" },
+  ...(SINGLET_ENABLED ? [{ href: "/shop", icon: "shirt" as IconName, title: "Shop", note: "The Summer Series singlet" }] : []),
   { href: "/rules", icon: "info", title: "The Rules", note: "Your weekly commitment" },
   { href: "/points", icon: "star", title: "Points", note: "How to earn points" },
   { href: "/overview", icon: "calendar", title: "Series overview", note: "Dates and how it works" },

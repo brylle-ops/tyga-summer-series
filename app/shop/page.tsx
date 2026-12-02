@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Screen, TopNav } from "@/components/ui";
+import { SINGLET_ENABLED } from "@/lib/features";
 
 type Product = { slug: string; name: string; blurb: string; price: string; href?: string; image?: string };
 
@@ -13,6 +15,7 @@ const PRODUCTS: Product[] = [
 
 // Shop: merch and products. Joining the series is free — you only sign in to buy or to take part.
 export default function Shop() {
+  if (!SINGLET_ENABLED) redirect("/home"); // the shop only held the singlet; hidden while the series is free to join
   return (
     <Screen tabs>
       <TopNav title="Shop" back="/home" />

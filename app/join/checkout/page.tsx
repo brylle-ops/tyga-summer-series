@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Screen, TopNav } from "@/components/ui";
 import { me as example } from "@/lib/mock-data";
+import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember, supabaseReady } from "@/lib/session";
 import { singletLabel } from "@/lib/singlet";
 import { startCheckout } from "./actions";
@@ -13,6 +14,7 @@ const ERRORS: Record<string, string> = {
 
 // Join · step 4: order summary, terms, then Square's hosted checkout
 export default async function Checkout({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  if (!SINGLET_ENABLED) redirect("/"); // singlet is off while the series is free to join
   const { error } = await searchParams;
   const me = await getCurrentMember();
   if (supabaseReady() && !me) redirect("/login?next=/join/checkout");
