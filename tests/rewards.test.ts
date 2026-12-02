@@ -65,18 +65,21 @@ describe("rankWeek", () => {
 });
 
 describe("upcomingTeasers", () => {
-  it("lists a coming week's other published discounts below its headline reward", () => {
+  it("keeps coming weeks a surprise: only the week number, never a title, partner or photo", () => {
     const rewards = [
       r({ week: 1, title: "Bottle" }),
       r({ week: 2, kind: "draw", title: "Keyring giveaway" }),
-      r({ week: 2, title: "10% off new merchandise" }),
-      r({ week: 2, title: "Hidden draft", published: false }),
       r({ week: 2, title: "30% off older merchandise", image_url: "https://x/y.webp" }),
       r({ week: 3, title: "Secret partner", published: false }),
     ];
-    expect(upcomingTeasers(rewards, 1)).toEqual([
-      { week: 2, titles: ["30% off older merchandise", "10% off new merchandise"], image: "https://x/y.webp" },
-      { week: 3, titles: ["Reward to be confirmed"], image: null },
-    ]);
+    const teasers = upcomingTeasers(rewards, 1);
+    expect(teasers).toEqual([{ week: 2 }, { week: 3 }]);
+    expect(JSON.stringify(teasers)).not.toMatch(/merchandise|Keyring|Secret|webp/);
+  });
+  it("opens a week's reward by itself once that week arrives", () => {
+    const rewards = [r({ week: 2, title: "Surprise" })];
+    expect(upcomingTeasers(rewards, 1)).toEqual([{ week: 2 }]);
+    expect(upcomingTeasers(rewards, 2)).toEqual([]);
+    expect(isReleased(rewards[0], 2)).toBe(true);
   });
 });

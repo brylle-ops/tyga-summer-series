@@ -52,7 +52,7 @@ export default async function Perks({ searchParams }: { searchParams: Promise<{ 
           </Link>
         ))}
       </div>
-      <p className="sm mute" style={{ margin: 0 }}>A new reward unlocks every Monday. You don&apos;t spend points on these. Points just help you climb the leaderboard.</p>
+      <p className="sm mute" style={{ margin: 0 }}>A new surprise reward unlocks every Monday at 12:00 am. You don&apos;t spend points on these. Points just help you climb the leaderboard.</p>
       {q.done && MESSAGES[q.done] && <p className="notice" role="status">{MESSAGES[q.done]}</p>}
       {q.error && ERRORS[q.error] && <p className="notice" role="alert">{ERRORS[q.error]}</p>}
 
@@ -62,7 +62,7 @@ export default async function Perks({ searchParams }: { searchParams: Promise<{ 
 
       {upcoming.length > 0 && <div className="eyebrow" style={{ marginTop: 8 }}>Coming up</div>}
       {upcoming.map((r) => (
-        <LockedTeaser key={r.week} title={`Week ${r.week} · ${r.titles[0]}`} extras={r.titles.slice(1)} when={`Unlocks ${unlockLabel(r.week)}`} note="COMING SOON" image={r.image} />
+        <LockedTeaser key={r.week} title={`Week ${r.week} · Surprise reward`} when={`Unlocks ${unlockLabel(r.week)}`} note="OPENS AUTOMATICALLY" />
       ))}
 
       {earlier.length > 0 && <div className="eyebrow" style={{ marginTop: 8 }}>Earlier weeks</div>}

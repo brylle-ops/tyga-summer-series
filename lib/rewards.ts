@@ -26,14 +26,13 @@ export type MemberRewardCtx = {
 /** Released = staff published it AND its Monday has arrived. Anything else shows as COMING SOON. */
 export const isReleased = (r: Pick<Reward, "published" | "week">, week: number) => r.published && r.week <= week;
 
-/** One "Coming up" card per future week: the headline (newest published reward), then its other discounts. Drafts stay secret. */
-export function upcomingTeasers(rewards: Reward[], week: number): { week: number; titles: string[]; image: string | null }[] {
-  const weeks = [...new Set(rewards.filter((r) => r.week > week).map((r) => r.week))];
-  return weeks.map((w) => {
-    const [head, ...rest] = rewards.filter((r) => r.week === w && r.published).reverse();
-    const titles = head ? [head, ...rest.filter((r) => r.kind === "discount")].map((r) => r.title) : ["Reward to be confirmed"];
-    return { week: w, titles, image: head?.image_url ?? null };
-  });
+/**
+ * One locked "Coming up" card per future week. Weekly rewards are a SURPRISE: the card only says which week it is,
+ * never the title, partner or photo, and published or not looks the same. It opens by itself when the week starts
+ * (see isReleased), Mon 12:00 am Albury time.
+ */
+export function upcomingTeasers(rewards: Reward[], week: number): { week: number }[] {
+  return [...new Set(rewards.filter((r) => r.week > week).map((r) => r.week))].sort((a, b) => a - b).map((w) => ({ week: w }));
 }
 
 export function rewardState(r: Reward, ctx: MemberRewardCtx): RewardState {
