@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icons";
+import { RewardImage } from "@/components/RewardImage";
 import { LockedTeaser, Screen, TopNav } from "@/components/ui";
 import { weekRange } from "@/lib/activity";
 import { canEnterDraw, canRedeem, isReleased, KIND_LABEL, rewardState, STATE_LABEL, upcomingTeasers, type MemberRewardCtx, type Reward, type RewardKind } from "@/lib/rewards";
@@ -75,7 +76,7 @@ function RewardCard({ r, ctx, drawClosed }: { r: Reward; ctx: MemberRewardCtx; d
   const showCode = r.code && (state === "available" || state === "unlocked") && (r.kind === "discount" || r.kind === "partner" || state === "unlocked");
   return (
     <div className={`reward ${state}`} id={`r${r.id}`}>
-      {r.image_url && /* eslint-disable-next-line @next/next/no-img-element */ <img className="reward-img" src={r.image_url} alt={r.partner || r.title} loading="lazy" />}
+      {r.image_url && <RewardImage src={r.image_url} alt={r.partner || r.title} />}
       <div className="li" style={{ alignItems: "flex-start", gap: 12 }}>
         <span className="ico reward-ico"><Icon name={ICON[r.kind]} /></span>
         <div className="grow">

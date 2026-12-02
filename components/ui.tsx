@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "./Icons";
 import TabBar from "./TabBar";
+import { RewardImage } from "./RewardImage";
 
 /** Full-height app screen. `tabs` adds the bottom tab bar. */
 export function Screen({ children, tabs = false, className = "", bodyStyle }: {
@@ -78,7 +79,7 @@ export function Segmented({ options, active }: { options: string[]; active: stri
 export function LockedTeaser({ title, extras = [], when, note, image }: { title: string; extras?: string[]; when: string; note?: string; image?: string | null }) {
   return (
     <div className={image ? "locked-teaser with-photo" : "locked-teaser"}>
-      {image && /* eslint-disable-next-line @next/next/no-img-element */ <img className="reward-img" src={image} alt={title} loading="lazy" />}
+      {image && <RewardImage src={image} alt={title} />}
       <span className="lk"><Icon name="lock" /></span>
       <div className="grow">
         <b>{title}</b>
