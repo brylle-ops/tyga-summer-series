@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Pill, Wordmark } from "@/components/ui";
-import { SINGLET_ENABLED } from "@/lib/features";
 import { joinedLabel, lastSessionLabel } from "@/lib/retention";
 import { loadRetention } from "./retention-data";
 import { WithPhoto } from "@/components/Avatar";
@@ -24,11 +23,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <Pill>{started ? `Week ${d.week}` : "Starts Mon 7 Dec"}</Pill>
         </div>
 
-        <div className="pos-grid four" aria-label="Main tools">
+        <div className="pos-grid" aria-label="Main tools">
           <Link prefetch={false} href="/admin/checkin" className="pos-tile big"><span className="t">Check-in</span></Link>
           <Link prefetch={false} href="/admin/leaderboard" className="pos-tile big"><span className="t">Leaderboard</span></Link>
           <Link prefetch={false} href="/admin/retention" className="pos-tile big"><span className="t">Retention</span></Link>
-          {SINGLET_ENABLED && <Link prefetch={false} href="/admin/orders" className="pos-tile big"><span className="t">Orders &amp; shirts</span></Link>}
         </div>
 
         <section className="needs" aria-labelledby="needs-h">

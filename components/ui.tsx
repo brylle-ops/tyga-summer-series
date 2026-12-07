@@ -25,7 +25,7 @@ export function TopNav({ title, back }: { title: string; back?: string }) {
   );
 }
 
-/** TYGA / 2026 / Summer / SERIES wordmark from the singlet print. */
+/** TYGA / 2026 / Summer / SERIES wordmark. */
 export function Wordmark({ size = 54, short = false }: { size?: number; short?: boolean }) {
   if (short) {
     return (

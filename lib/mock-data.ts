@@ -12,7 +12,6 @@ export const me = {
   shortName: "Jess S.",
   initials: "JS",
   memberNo: 148,
-  singlet: { fit: "Women's", size: "M", colour: "Charcoal wash" },
   goal: "Stay consistent over Christmas",
   points: 115,
   rank: 12,
@@ -49,7 +48,7 @@ export const checkinTypes: { icon: IconName; title: string; detail: string }[] =
 ];
 
 export const missions: { week: number; title: string; detail: string; points: string; done?: boolean; secret?: boolean }[] = [
-  { week: 2, title: "Wear your singlet to training", detail: "Done 15 Dec", points: "+10", done: true },
+  { week: 2, title: "Training Snap", detail: "Done 15 Dec", points: "+10", done: true },
   { week: 2, title: "Three sessions or holiday workouts", detail: "3/3 done", points: "+20", done: true },
   { week: 3, title: "Three sessions or holiday workouts", detail: "3/3 done", points: "+20", done: true },
   { week: 3, title: "Share your favourite holiday movement", detail: "Post it, or just tell us here", points: "+10", done: true },
@@ -107,8 +106,8 @@ export const resources: { week: number; icon: IconName; title: string; detail: s
 // draft = still being written · ready = done but hidden from members · live = unlocked
 export type WeekStatus = "live" | "ready" | "draft";
 export const seriesWeeks: { no: number; label: string; unlocks: string; theme: string; note: string; status: WeekStatus }[] = [
-  { no: 1, label: "WK 1 · 7 DEC", unlocks: "Mon 7 Dec", theme: "Show Up & Get Started", note: "Collect your singlet", status: "live" },
-  { no: 2, label: "WK 2 · 14 DEC", unlocks: "Mon 14 Dec", theme: "Bring the Energy", note: "Singlet to training", status: "live" },
+  { no: 1, label: "WK 1 · 7 DEC", unlocks: "Mon 7 Dec", theme: "Show Up & Get Started", note: "Invite a friend", status: "live" },
+  { no: 2, label: "WK 2 · 14 DEC", unlocks: "Mon 14 Dec", theme: "Bring the Energy", note: "Training snap", status: "live" },
   { no: 3, label: "WK 3 · 21 DEC", unlocks: "Mon 21 Dec", theme: "The Silly Season", note: "Christmas movement", status: "live" },
   { no: 4, label: "WK 4 · 28 DEC", unlocks: "Mon 28 Dec", theme: "Keep the Momentum", note: "Plan January", status: "ready" },
   { no: 5, label: "WK 5 · 4 JAN", unlocks: "Mon 4 Jan", theme: "Bring Your People", note: "Saturday plus one", status: "draft" },
@@ -144,17 +143,3 @@ export const followUps = [
   { name: "Ellie F.", last: "16 Dec", week: "0/3", flags: ["No session in 7 days"] },
 ];
 
-export const singletSizes = ["XS", "S", "M", "L", "XL", "2XL+"];
-export const singletOrder = [
-  { label: "Women's · Cream", counts: [4, 13, 17, 9, 3, 1] },
-  { label: "Women's · Charcoal", counts: [2, 9, 14, 8, 4, 1] },
-  { label: "Men's · Cream", counts: [0, 2, 7, 9, 5, 3] },
-  { label: "Men's · Charcoal", counts: [0, 3, 11, 12, 7, 4] },
-];
-
-export const payments = [
-  { name: "Jess Smith", status: "Paid", when: "12 Nov", amount: "$15.00" },
-  { name: "Tom Baker", status: "Paid", when: "12 Nov", amount: "$15.00" },
-  { name: "Ava Lee", status: "Started, not paid", when: "13 Nov", amount: "—" },
-  { name: "Ryan Cole", status: "Paid", when: "13 Nov", amount: "$15.00" },
-];

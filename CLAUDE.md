@@ -1,5 +1,8 @@
 # TYGA Summer Series — handoff for Claude (read this first)
 
+> **STATUS UPDATE (8 Dec 2026):** the singlet, shop and Square payments are **removed completely** (free to join).
+> Ignore every singlet / Square / $15 reference below and do not add them back. Old database tables are left in place.
+
 > **STATUS UPDATE (13 Nov 2026) — supersedes older sections below where they conflict**
 > - **Open access:** anyone signs in at `/login` with an emailed **code** (not a link); new emails get an account, then name + goal at `/join/commit`, then `/home`. No $15 registration fee, no member-list gate, no 30 Nov cutoff. `/join/sign-in` just redirects to `/login`. The old link flow (`/auth/*`, `/join/check-email`) is deleted.
 > - **Square is only for the optional singlet ($15)**: Welcome -> `/shop` -> `/join/singlet` -> `/join/checkout` -> `/join/confirmed` (order page).

@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 // Basic hardening headers: no framing (clickjacking), no MIME sniffing, limited referrer, no unused device access.
 const nextConfig: NextConfig = {
+  // Old shop links (bookmarks, past emails) go to Home.
+  redirects: async () =>
+    ["/shop", "/join/singlet", "/join/checkout", "/join/confirmed", "/admin/orders"].map((source) => ({ source, destination: "/home", permanent: false })),
   // Reward image uploads are capped at 3.5 MB (checked again in the action); mission photos too. The default body limit is 1 MB.
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async headers() {

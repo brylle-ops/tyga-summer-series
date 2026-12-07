@@ -9,7 +9,7 @@ const TABS: { href: string; label: string; icon?: IconName; also?: string[] }[] 
   { href: "/missions", label: "Missions", icon: "target" },
   { href: "/ranks", label: "Leaderboard", icon: "trophy" },
   { href: "/perks", label: "Perks", icon: "gift" },
-  { href: "/more", label: "More", also: ["/log", "/activity", "/nutrition", "/holiday", "/resources", "/rules", "/points", "/overview", "/shop", "/levels"] },
+  { href: "/more", label: "More", also: ["/log", "/activity", "/nutrition", "/holiday", "/resources", "/rules", "/points", "/overview", "/levels"] },
 ];
 
 export default function TabBar() {

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Screen, TopNav } from "@/components/ui";
 import { getCurrentMember, supabaseReady } from "@/lib/session";
-import { GOALS } from "@/lib/singlet";
+import { GOALS } from "@/lib/goals";
 import { saveGoal } from "../actions";
 import { signOut } from "../sign-in/actions";
 

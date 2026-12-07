@@ -1,5 +1,4 @@
 import type { IconName } from "@/components/Icons";
-import { SINGLET_ENABLED } from "@/lib/features";
 import { POINTS } from "@/lib/series";
 
 // Amy's wording for the Rules, Points and Series Overview screens.
@@ -20,7 +19,6 @@ export const RULE_CHECKS = [
 
 export const OVERVIEW_ROWS: { icon: IconName; title: string; note: string }[] = [
   { icon: "calendar", title: "7 weeks", note: "Mon 7 Dec – Tue 26 Jan" },
-  ...(SINGLET_ENABLED ? [{ icon: "shirt" as IconName, title: "Exclusive singlet", note: "Optional, $15. Collect it at The Yard" }] : []),
   { icon: "db", title: "Weekly commitment", note: "3 sessions per week (2 Yard + 1 Movement)" },
   { icon: "plane", title: "Holiday Mode", note: "Keep training, wherever you are" },
   { icon: "trophy", title: "Earn points", note: "Complete your target, weekly missions, tag us and bonus missions" },

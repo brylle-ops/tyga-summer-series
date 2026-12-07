@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icons";
 import { Pill, Screen } from "@/components/ui";
-import { SINGLET_ENABLED } from "@/lib/features";
 import ViewSwitch from "@/components/ViewSwitch";
 import WeekStrip from "@/components/WeekStrip";
 import { isFresh } from "@/lib/announcements";
@@ -130,13 +129,6 @@ export default async function Home() {
           <Pill>2×</Pill>
         </Link>
       ))}
-
-      {SINGLET_ENABLED && (
-        <Link href="/join/singlet" className="shop-promo">
-          <img src="/img/shop-cream-front.webp" alt="" />
-          <span><small>NEW · LIMITED EDITION</small><b>Summer Series singlet</b><em>$15 · Shop now ›</em></span>
-        </Link>
-      )}
 
       <Link href="/resources" className="li card" style={{ padding: "11px 13px", textDecoration: "none" }}>
         <span className="ico"><Icon name="leaf" /></span>

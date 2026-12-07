@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Icon, type IconName } from "@/components/Icons";
 import { Screen } from "@/components/ui";
-import { SINGLET_ENABLED } from "@/lib/features";
 import { getCurrentMember } from "@/lib/session";
 
 const FEATURES: { icon: IconName; label: string }[] = [
@@ -12,7 +11,7 @@ const FEATURES: { icon: IconName; label: string }[] = [
   { icon: "trophy", label: "EARN" },
 ];
 
-// Welcome: the Summer Series logo, the dates, what the series is, then sign in or shop the singlet.
+// Welcome: the Summer Series logo, the dates, what the series is, then join.
 export default async function Welcome() {
   if (await getCurrentMember()) redirect("/home"); // already signed in: never ask for a code again
   return (
@@ -29,14 +28,7 @@ export default async function Welcome() {
       </ul>
       <div className="foot">
         <p className="xs" style={{ textAlign: "center", color: "rgba(250,250,250,.75)", margin: 0 }}>Free to join. Sign in with any email.</p>
-        {SINGLET_ENABLED ? (
-          <>
-            <Link href="/join/singlet" className="btn">Shop the Summer Series</Link>
-            <Link href="/login" className="btn ghost" style={{ height: 46, fontSize: 14 }}>Sign-in</Link>
-          </>
-        ) : (
-          <Link href="/login" className="btn">Join the Summer Series</Link>
-        )}
+        <Link href="/login" className="btn">Join the Summer Series</Link>
         <Link href="/overview" className="xs link" style={{ textAlign: "center", color: "rgba(250,250,250,.75)" }}>How the Series works ›</Link>
       </div>
     </Screen>

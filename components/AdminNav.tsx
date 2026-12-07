@@ -3,11 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ViewSwitch from "@/components/ViewSwitch";
-import { SINGLET_ENABLED } from "@/lib/features";
 
 const LINKS = [
   { href: "/admin", label: "Owner home" },
-  ...(SINGLET_ENABLED ? [{ href: "/admin/orders", label: "Orders" }] : []), // route still works by URL for refunds / past orders
   { href: "/admin/checkin", label: "Check-in" },
   { href: "/admin/leaderboard", label: "Leaderboard" },
   { href: "/admin/rewards", label: "Rewards" },
