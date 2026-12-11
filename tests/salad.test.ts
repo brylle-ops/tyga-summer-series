@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isSaladMission, isMissionOpen, parseRecipe, SALAD_TITLE } from "@/lib/salad";
+import { opensLabel } from "@/lib/activity";
 
 const form = (v: Record<string, string>) => { const f = new FormData(); for (const [k, x] of Object.entries(v)) f.set(k, x); return f; };
 
@@ -27,5 +28,14 @@ describe("isMissionOpen", () => {
     expect(isMissionOpen("Summer Salad Recipe", 1, 3)).toBe(true);
     expect(isMissionOpen("Run It", 1, 3)).toBe(false);
     expect(isMissionOpen("Summer Salad Recipe", 2, 1)).toBe(false);
+  });
+});
+
+describe("opensLabel", () => {
+  it("shows a bonus mission's own opening time", () => {
+    expect(opensLabel(1, "2026-12-11T01:00:00+00:00")).toMatch(/^Fri,? 11 Dec, 12:00 pm$/);
+  });
+  it("shows the week's Monday for ordinary missions", () => {
+    expect(opensLabel(2, null)).toMatch(/^Mon,? 14 Dec, 12:01 am$/);
   });
 });

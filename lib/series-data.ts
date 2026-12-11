@@ -90,7 +90,7 @@ export async function loadMemberView(profile: Profile | null) {
   if (!profile) {
     return { real: false, week, weekInfo: { ...mock.thisWeek, unlocks: "" }, nextWeek: mock.nextWeek ? weekInfo(mock.nextWeek.no) : null,
       me: mock.me, missions: mock.missions.map((m, i) => ({ id: i, week: m.week, title: m.title, detail: m.detail, points: Number(m.points.replace(/\D/g, "")) || 0,
-        secret: Boolean(m.secret), done: Boolean(m.done), pending: false, double: false })),
+        revealAt: null as string | null, secret: Boolean(m.secret), done: Boolean(m.done), pending: false, double: false })),
       strip: weekStrip([], 1, "2000-01-01"), todays: [] as CheckinKind[], podium: mock.podium, leaderboard: mock.leaderboard, weekBoard: [] as ReturnType<typeof rankEntries>, club: mock.clubThisWeek, holidayUntil: null as string | null };
   }
   const { everyone, missions } = await loadEveryone();
@@ -128,7 +128,7 @@ export async function loadMemberView(profile: Profile | null) {
     missions: missions.filter((m) => m.week <= week).map((m) => {
       const hidden = m.is_secret && (!m.reveal_at || Date.parse(m.reveal_at) > now);
       return { id: Number(m.id), week: m.week, title: hidden ? "Secret mission" : m.title, detail: hidden ? "Drops sometime this week" : m.detail,
-        points: m.points, secret: hidden, done: mine!.done.includes(Number(m.id)), pending: pendingIds.has(Number(m.id)), double: m.double };
+        points: m.points, revealAt: hidden ? null : m.reveal_at, secret: hidden, done: mine!.done.includes(Number(m.id)), pending: pendingIds.has(Number(m.id)), double: m.double };
     }),
     strip: weekStrip(mine.checkins, Math.max(week, 1), today),
     todays: mine.checkins.filter((c) => c.day === today).map((c) => c.kind),

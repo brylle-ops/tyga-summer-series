@@ -87,3 +87,12 @@ export function unlockLabel(week: number): string {
   return new Date(SERIES_START.getTime() + (week - 1) * 7 * 86_400_000 + 12 * 3_600_000)
     .toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: ZONE });
 }
+
+/** When a mission opens: its own reveal time if it has one, otherwise its week's Monday. */
+export function opensLabel(week: number, revealAt?: string | null): string {
+  if (!revealAt) return `${unlockLabel(week)}, 12:01 am`;
+  const at = new Date(revealAt);
+  const day = at.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: ZONE });
+  const time = at.toLocaleTimeString("en-AU", { hour: "numeric", minute: "2-digit", timeZone: ZONE });
+  return `${day}, ${time}`;
+}

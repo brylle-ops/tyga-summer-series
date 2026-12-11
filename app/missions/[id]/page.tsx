@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icons";
 import { Screen, TopNav } from "@/components/ui";
-import { unlockLabel, weekRange } from "@/lib/activity";
+import { opensLabel, weekRange } from "@/lib/activity";
 import ProofInput from "@/components/ProofInput";
 import { MAX_PROOF_BYTES, wantsPhoto } from "@/lib/proof";
 import { RecipeFields, RecipeNote } from "@/components/Salad";
@@ -46,7 +46,7 @@ export default async function Mission({ params, searchParams }: { params: Promis
         <p style={{ margin: "14px 0 6px" }}>{m.detail}</p>
         <dl className="reward-facts">
           <dt>Status</dt><dd>{status}{m.double ? " · double points" : ""}</dd>
-          <dt>Opens</dt><dd>{unlockLabel(m.week)}, 12:01 am</dd>
+          <dt>Opens</dt><dd>{opensLabel(m.week, m.revealAt)}</dd>
           <dt>Closes</dt><dd>{isSaladMission(m.title) ? "Open for the rest of the series" : "Sunday 11:59 pm"}</dd>
         </dl>
         {open && (
