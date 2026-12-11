@@ -26,6 +26,7 @@ export default function Privacy() {
           <li><b>Sign-in records:</b> when you sign in, and sign-in attempts, to keep accounts secure.</li>
           <li><b>Member list:</b> if your email is on the gym&apos;s member list (from our booking system), we use it only to fill in your name and mobile number. Anyone can use the app.</li>
           <li><b>During the series:</b> the sessions and workouts you log, points, missions (and any proof photos you attach), perks and Holiday Mode dates you set.</li>
+          <li><b>Salad recipe (optional):</b> if you send one, it may be shared with members in a recipe book, with your first name and last initial.</li>
           <li><b>Your profile photo (optional):</b> only if you add one. You can change it anytime.</li>
         </ul>
 

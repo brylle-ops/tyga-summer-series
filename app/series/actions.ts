@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { IMAGE_CONTENT_TYPE } from "@/lib/image-sniff";
 import { validateProof, verifiedProofType } from "@/lib/proof";
+import { isMissionOpen, isSaladMission, parseRecipe } from "@/lib/salad";
 import { redirect } from "next/navigation";
 import { requireSeriesMember, seriesDayNow, seriesWeekNow } from "@/lib/series-data";
 import { alburyDay, type CheckinKind } from "@/lib/series";
@@ -51,10 +52,12 @@ export async function completeMission(formData: FormData) {
   const id = Number(formData.get("mission"));
   if (!Number.isInteger(id)) redirect("/missions?error=closed");
   const db = createAdminClient();
-  const { data: m } = await db.from("missions").select("week, is_secret, reveal_at").eq("id", id).maybeSingle();
+  const { data: m } = await db.from("missions").select("title, week, is_secret, reveal_at").eq("id", id).maybeSingle();
   const revealed = !m?.is_secret || (m.reveal_at && Date.parse(m.reveal_at) <= Date.now());
   // Only this week's missions can be ticked off — no catching up on old weeks, no peeking ahead.
-  if (!m || m.week !== seriesWeekNow() || !revealed) redirect("/missions?error=closed");
+  if (!m || !isMissionOpen(m.title, m.week, seriesWeekNow()) || !revealed) redirect("/missions?error=closed");
+  const recipe = isSaladMission(m.title) ? parseRecipe(formData) : null;
+  if (isSaladMission(m.title) && !recipe) redirect(`/missions/${id}?error=recipe`);
   // Optional proof photo: validated by declared type/size, then by the real file bytes.
   const file = formData.get("proof");
   let proofPath: string | null = null;
@@ -69,7 +72,13 @@ export async function completeMission(formData: FormData) {
   }
   // New ticks wait for staff approval before their points count.
   let { error } = await db.from("mission_completions").upsert(
-    { profile_id: me.id, mission_id: id, status: "pending", ...(proofPath ? { proof_path: proofPath } : {}) }, { ignoreDuplicates: true });
+    { profile_id: me.id, mission_id: id, status: "pending", ...(proofPath ? { proof_path: proofPath } : {}), ...(recipe ? { recipe } : {}) }, { ignoreDuplicates: true });
+  // A recipe is never saved without its text, so the older fallbacks below are skipped for it.
+  if (error && recipe) {
+    console.error("[mission recipe]", error.message);
+    if (proofPath) await db.storage.from("proofs").remove([proofPath]);
+    redirect(`/missions/${id}?error=save`);
+  }
   if (error && /status/i.test(error.message)) {
     // Migration 0008 not run yet: fall back to the old behaviour (counts straight away).
     console.error("[mission status]", error.message);
@@ -202,4 +211,32 @@ export async function redeemPerk(formData: FormData) {
     .upsert({ profile_id: profile, perk_key: perk }, { onConflict: "profile_id,perk_key", ignoreDuplicates: true });
   if (error) console.error("[redeem]", error.message);
   revalidatePath("/admin/leaderboard");
+}
+
+/** A member swaps (or adds) the photo on the salad recipe they already sent. */
+export async function changeRecipePhoto(formData: FormData) {
+  const me = await requireSeriesMember();
+  const id = Number(formData.get("mission"));
+  if (!me || !Number.isInteger(id)) redirect("/missions");
+  const db = createAdminClient();
+  const { data: m } = await db.from("missions").select("title").eq("id", id).maybeSingle();
+  const { data: row } = await db.from("mission_completions").select("proof_path").eq("profile_id", me.id).eq("mission_id", id).maybeSingle();
+  if (!m || !isSaladMission(m.title) || !row) redirect("/missions");
+  const file = formData.get("proof");
+  if (!(file instanceof File) || file.size === 0 || validateProof(file)) redirect(`/missions/${id}?error=photo`);
+  const bytes = Buffer.from(await file.arrayBuffer());
+  const ext = verifiedProofType(file.type, bytes);
+  if (!ext) redirect(`/missions/${id}?error=photo`);
+  const path = await uploadProof(db, `${me.id}/${id}-${randomUUID()}.${ext}`, bytes, IMAGE_CONTENT_TYPE[ext]);
+  if (!path) redirect(`/missions/${id}?error=photo`);
+  const { error } = await db.from("mission_completions").update({ proof_path: path }).eq("profile_id", me.id).eq("mission_id", id);
+  if (error) {
+    console.error("[recipe photo]", error.message);
+    await db.storage.from("proofs").remove([path]);
+    redirect(`/missions/${id}?error=photo`);
+  }
+  // Remove the old picture so it doesn't take up space.
+  if (row.proof_path) await db.storage.from("proofs").remove([row.proof_path]);
+  revalidatePath(`/missions/${id}`);
+  redirect(`/missions/${id}?photo=saved`);
 }

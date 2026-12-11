@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { LockedTeaser, Screen, SegLinks, Tick, TopNav } from "@/components/ui";
 import { unlockLabel, weekRange } from "@/lib/activity";
+import { isSaladMission } from "@/lib/salad";
 import { POINTS, SERIES_WEEKS } from "@/lib/series";
 import { loadMemberView, requireSeriesMember } from "@/lib/series-data";
 import { completeMission } from "../series/actions";
@@ -24,7 +25,8 @@ export default async function Missions({ searchParams }: { searchParams: Promise
       {v.week < 1 && <p className="notice">Missions start Mon 7 Dec at 12:01 am.</p>}
 
       {weeks.filter((w) => w >= 1).map((w) => {
-        const list = v.missions.filter((m) => m.week === w);
+        // The salad mission stays open, so it also shows under "This week" after its own week.
+        const list = v.missions.filter((m) => m.week === w || (!all && m.week < w && isSaladMission(m.title)));
         const live = w === v.week;
         return (
           <section key={w} className="mweek">
@@ -43,7 +45,7 @@ export default async function Missions({ searchParams }: { searchParams: Promise
                     <Link href={`/missions/${m.id}`} className="grow rlink"><b>{m.title}</b><small>{m.detail}</small></Link>
                     <span className="ptag">???</span>
                   </div>
-                ) : m.done || m.pending || !live || !v.real ? (
+                ) : m.done || m.pending || !live || !v.real || isSaladMission(m.title) ? (
                   <div key={m.id} className="srow">
                     <Tick on={m.done} />
                     <Link href={`/missions/${m.id}`} className="grow rlink"><b>{m.title}</b><small>{m.pending ? "Waiting for staff to approve" : m.detail}</small></Link>
