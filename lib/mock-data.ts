@@ -40,7 +40,7 @@ export const goals = [
 export const sizes = ["XS", "S", "M", "L", "XL", "2XL", "3XL"];
 
 export const checkinTypes: { icon: IconName; title: string; detail: string }[] = [
-  { icon: "db", title: "Yard session", detail: "Confirmed against the class roster" },
+  { icon: "db", title: "Yard session", detail: "A class at The Yard" },
   { icon: "run", title: "Run", detail: "Solo or Run Club" },
   { icon: "sun", title: "Summer or holiday workout", detail: "From the workout library" },
   { icon: "leaf", title: "Recovery or other movement", detail: "Doesn't count to 3/3, still matters" },

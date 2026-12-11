@@ -8,7 +8,8 @@ import { loadAnnouncements } from "@/lib/announcements-data";
 import { isReleased } from "@/lib/rewards";
 import { loadMemberRewards } from "@/lib/rewards-data";
 import { LEVELS } from "@/lib/series";
-import { loadMemberView, requireSeriesMember } from "@/lib/series-data";
+import { loadMemberView, requireSeriesMember, seriesDayNow } from "@/lib/series-data";
+import { logReminder } from "@/lib/logging";
 import { avatarUrls } from "@/lib/avatars";
 import Avatar from "@/components/Avatar";
 
@@ -38,6 +39,7 @@ export default async function Home() {
   const fresh = rv ? rv.rewards.filter((r) => isReleased(r, rv.ctx.week) && r.week === rv.ctx.week) : [];
   const { me, weekInfo: thisWeek } = v;
   const left = 3 - thisWeek.sessionsDone;
+  const reminder = logReminder(seriesDayNow());
   const ringPct = Math.round((thisWeek.sessionsDone / 3) * 100);
   return (
     <Screen tabs className="dark">
@@ -74,6 +76,12 @@ export default async function Home() {
       {won.length === 0 && fresh.length > 0 && (
         <Link href="/perks" className="reward-banner">
           <Icon name="gift" /><span><b>YOUR NEW SUMMER SERIES REWARD HAS UNLOCKED!</b> {fresh[0].title}{fresh.length > 1 ? ` + ${fresh.length - 1} more` : ""}. Tap to open.</span>
+        </Link>
+      )}
+
+      {reminder && (
+        <Link href="/log" className="reward-banner">
+          <Icon name="bell" /><span>{reminder}</span>
         </Link>
       )}
 

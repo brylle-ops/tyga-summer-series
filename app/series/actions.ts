@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { IMAGE_CONTENT_TYPE } from "@/lib/image-sniff";
 import { validateProof, verifiedProofType } from "@/lib/proof";
+import { checkinStatus, loggableDays } from "@/lib/logging";
 import { isMissionOpen, isSaladMission, parseRecipe } from "@/lib/salad";
 import { redirect } from "next/navigation";
 import { requireSeriesMember, seriesDayNow, seriesWeekNow } from "@/lib/series-data";
@@ -23,14 +24,16 @@ export async function logCheckin(formData: FormData) {
   const kinds = [...new Set(formData.getAll("kind").map(String))].filter((k): k is CheckinKind => (KINDS as string[]).includes(k));
   if (kinds.length === 0) redirect("/log?error=kind");
   if (seriesWeekNow() < 1) redirect("/log?error=early");
-  const day = seriesDayNow();
+  // Today unless they picked a missed day; anything outside the open days is refused.
+  const day = String(formData.get("day") || seriesDayNow());
+  if (!loggableDays(seriesDayNow()).includes(day)) redirect("/log?error=closed");
   const { error } = await createAdminClient().from("checkins").upsert(
-    kinds.map((kind) => ({ profile_id: me.id, day, kind, status: kind === "yard" ? "pending" : "confirmed" })),
+    kinds.map((kind) => ({ profile_id: me.id, day, kind, status: checkinStatus(kind) })),
     { onConflict: "profile_id,day,kind", ignoreDuplicates: true },
   );
   if (error) { console.error("[log]", error.message); redirect("/log?error=save"); }
   revalidatePath("/home");
-  redirect(`/log?done=${kinds.join(",")}`);
+  redirect(`/log?done=${kinds.join(",")}&day=${day}`);
 }
 
 /** Uploads to a PRIVATE bucket ("proofs" or "avatars", created on first use). Returns the path, or null on failure. */

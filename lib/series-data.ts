@@ -91,7 +91,7 @@ export async function loadMemberView(profile: Profile | null) {
     return { real: false, week, weekInfo: { ...mock.thisWeek, unlocks: "" }, nextWeek: mock.nextWeek ? weekInfo(mock.nextWeek.no) : null,
       me: mock.me, missions: mock.missions.map((m, i) => ({ id: i, week: m.week, title: m.title, detail: m.detail, points: Number(m.points.replace(/\D/g, "")) || 0,
         revealAt: null as string | null, secret: Boolean(m.secret), done: Boolean(m.done), pending: false, double: false })),
-      strip: weekStrip([], 1, "2000-01-01"), todays: [] as CheckinKind[], podium: mock.podium, leaderboard: mock.leaderboard, weekBoard: [] as ReturnType<typeof rankEntries>, club: mock.clubThisWeek, holidayUntil: null as string | null };
+      strip: weekStrip([], 1, "2000-01-01"), todays: [] as CheckinKind[], checkins: [] as Checkin[], podium: mock.podium, leaderboard: mock.leaderboard, weekBoard: [] as ReturnType<typeof rankEntries>, club: mock.clubThisWeek, holidayUntil: null as string | null };
   }
   const { everyone, missions } = await loadEveryone();
   const byId = new Map(missions.map((m) => [Number(m.id), m]));
@@ -132,6 +132,7 @@ export async function loadMemberView(profile: Profile | null) {
     }),
     strip: weekStrip(mine.checkins, Math.max(week, 1), today),
     todays: mine.checkins.filter((c) => c.day === today).map((c) => c.kind),
+    checkins: mine.checkins,
     podium: [ranked[1], ranked[0], ranked[2]].filter(Boolean),
     leaderboard: ranked.slice(3, 10),
     weekBoard,

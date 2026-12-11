@@ -6,7 +6,8 @@ import { isFresh } from "@/lib/announcements";
 import { loadAnnouncements } from "@/lib/announcements-data";
 import { isReleased } from "@/lib/rewards";
 import { loadMemberRewards } from "@/lib/rewards-data";
-import { loadMemberView, requireSeriesMember } from "@/lib/series-data";
+import { loadMemberView, requireSeriesMember, seriesDayNow } from "@/lib/series-data";
+import { logReminder } from "@/lib/logging";
 
 type Item = { icon: IconName; title: string; text: string; href: string; hot?: boolean };
 
@@ -26,6 +27,8 @@ export default async function Notifications() {
     const fresh = rv.rewards.filter((r) => isReleased(r, rv.ctx.week) && r.week === rv.ctx.week);
     if (fresh.length) items.push({ icon: "gift", title: "YOUR NEW SUMMER SERIES REWARD HAS UNLOCKED!", text: fresh.map((r) => r.title).join(" · "), href: "/perks", hot: true });
   }
+  const reminder = logReminder(seriesDayNow());
+  if (reminder) items.unshift({ icon: "bell", title: "Forgot to log your workout?", text: reminder.replace("Forgot to log a workout? ", ""), href: "/log", hot: true });
   if (v.week >= 1) {
     items.push({ icon: "target", title: `Week ${v.week} missions are live`, text: "Complete them before Sunday 11:59 pm.", href: "/missions" });
     const left = 3 - v.weekInfo.sessionsDone;
