@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canEnterDraw, canRedeem, isReleased, rankWeek, rewardState, upcomingTeasers, type MemberRewardCtx, type Reward } from "@/lib/rewards";
+import { canEnterDraw, canRedeem, isReleased, rankingText, rankWeek, rewardState, upcomingTeasers, type MemberRewardCtx, type Reward } from "@/lib/rewards";
 
 const r = (o: Partial<Reward> = {}): Reward => ({
   id: 1, week: 2, kind: "discount", title: "10% off", partner: "", description: "", eligibility: "", how_to: "",
@@ -81,5 +81,22 @@ describe("upcomingTeasers", () => {
     expect(upcomingTeasers(rewards, 1)).toEqual([{ week: 2 }]);
     expect(upcomingTeasers(rewards, 2)).toEqual([]);
     expect(isReleased(rewards[0], 2)).toBe(true);
+  });
+});
+
+describe("rankingText", () => {
+  const rows = [
+    { id: "a", name: "Jess Smith", points: 85, sessions: 3, rank: 1, inTop: true },
+    { id: "b", name: "Tom Brown", points: 70, sessions: 3, rank: 2, inTop: true },
+    { id: "c", name: "Ana Lee", points: 70, sessions: 3, rank: 2, inTop: false },
+  ];
+  it("writes one numbered line per member, ready to paste", () => {
+    expect(rankingText(rows, 2, [])).toBe("1. Jess Smith – 85 pts\n2. Tom Brown – 70 pts");
+  });
+  it("marks tied members and keeps the order", () => {
+    expect(rankingText(rows, 3, ["b", "c"])).toBe("1. Jess Smith – 85 pts\n2. Tom Brown – 70 pts (tied)\n2. Ana Lee – 70 pts (tied)");
+  });
+  it("is empty when nobody scored", () => {
+    expect(rankingText([], 20, [])).toBe("");
   });
 });

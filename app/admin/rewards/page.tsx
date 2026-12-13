@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import CopyButton from "@/components/CopyButton";
 import { Pill, Wordmark } from "@/components/ui";
 import { weekRange } from "@/lib/activity";
-import { KIND_LABEL, rankWeek, type Reward } from "@/lib/rewards";
+import { KIND_LABEL, rankingText, rankWeek, type Reward } from "@/lib/rewards";
 import { loadRewards, weekScores } from "@/lib/rewards-data";
 import { seriesWeekNow } from "@/lib/series-data";
 import { isStaff, supabaseReady } from "@/lib/session";
@@ -106,7 +107,10 @@ export default async function AdminRewards({ searchParams }: { searchParams: Pro
                           ))}
                         </tbody>
                       </table></div>
-                      <button className="mini" type="submit" style={{ marginTop: 8 }}>Confirm winners and notify</button>
+                      <div className="li" style={{ marginTop: 8, gap: 8, flexWrap: "wrap" }}>
+                        <button className="mini" type="submit">Confirm winners and notify</button>
+                        <CopyButton text={rankingText(ranking.rows, r.winners_count, ranking.tiedAtCutoff)} label={`Copy top ${r.winners_count}`} />
+                      </div>
                     </form>
                   )}
                   {ranking.rows.length === 0 && <p className="xs mute">No points scored in this week yet.</p>}
@@ -125,7 +129,10 @@ export default async function AdminRewards({ searchParams }: { searchParams: Pro
 
               {winnersOf(r.id).length > 0 && (
                 <div style={{ marginTop: 12 }}>
-                  <div className="eyebrow">Winners</div>
+                  <div className="li" style={{ gap: 8, flexWrap: "wrap" }}>
+                    <div className="eyebrow grow">Winners</div>
+                    <CopyButton text={winnersOf(r.id).map((w, i) => `${i + 1}. ${names.get(w.profile_id as string) ?? "Member"}`).join("\n")} label="Copy winners" />
+                  </div>
                   <div className="tablewrap"><table><tbody>
                     {winnersOf(r.id).map((w) => (
                       <tr key={w.profile_id as string}>

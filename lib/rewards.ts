@@ -72,3 +72,8 @@ export function rankWeek(scores: WeekScore[], winners: number): WeekRanking {
   const spills = tied.some((r) => !r.inTop) && tied.some((r) => r.inTop);
   return { rows, tiedAtCutoff: spills ? tied.map((r) => r.id) : [] };
 }
+
+/** The ranking as plain text, one numbered line per member, for pasting into a message or a sheet. */
+export function rankingText(rows: { id: string; name: string; points: number; rank: number }[], limit: number, tiedIds: string[]): string {
+  return rows.slice(0, limit).map((x) => `${x.rank}. ${x.name} – ${x.points} pts${tiedIds.includes(x.id) ? " (tied)" : ""}`).join("\n");
+}
