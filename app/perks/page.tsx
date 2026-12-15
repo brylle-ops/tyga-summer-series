@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icons";
+import LinkedText from "@/components/LinkedText";
 import { RewardImage } from "@/components/RewardImage";
 import { LockedTeaser, Screen, TopNav } from "@/components/ui";
 import { weekRange } from "@/lib/activity";
@@ -85,11 +86,11 @@ function RewardCard({ r, ctx, drawClosed }: { r: Reward; ctx: MemberRewardCtx; d
         </div>
         <span className={`rstate ${state}`}>{STATE_LABEL[state]}</span>
       </div>
-      {r.description && <p className="sm" style={{ margin: "8px 0 0" }}>{r.description}</p>}
+      {r.description && <p className="sm" style={{ margin: "8px 0 0" }}><LinkedText text={r.description} /></p>}
       {state === "unlocked" && <p className="notice" role="status" style={{ marginTop: 8 }}>You&apos;re a winner! Collect this at The Yard.</p>}
       <dl className="reward-facts">
         {r.eligibility && <><dt>Who can get it</dt><dd>{r.eligibility}</dd></>}
-        {r.how_to && <><dt>How to {r.kind === "draw" ? "enter" : r.kind === "leaderboard" ? "win" : "redeem"}</dt><dd>{r.how_to}</dd></>}
+        {r.how_to && <><dt>How to {r.kind === "draw" ? "enter" : r.kind === "leaderboard" ? "win" : "redeem"}</dt><dd><LinkedText text={r.how_to} /></dd></>}
         {r.expires_on && <><dt>Expires</dt><dd>{dateLabel(r.expires_on)}</dd></>}
       </dl>
       {showCode && <div className="v-code"><b>{r.code}</b><span className="xs mute">Show at The Yard</span></div>}
