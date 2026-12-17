@@ -4,7 +4,7 @@
 export type RewardKind = "leaderboard" | "draw" | "discount" | "partner" | "finale";
 export type Reward = {
   id: number; week: number; kind: RewardKind; title: string; partner: string; description: string; eligibility: string; how_to: string;
-  code: string | null; image_url: string | null; expires_on: string | null; winners_count: number; published: boolean;
+  code: string | null; image_url: string | null; extra_images?: string[] | null; expires_on: string | null; winners_count: number; published: boolean;
 };
 export type RewardState = "locked" | "available" | "entered" | "unlocked" | "redeemed" | "expired";
 

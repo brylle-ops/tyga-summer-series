@@ -77,7 +77,7 @@ function RewardCard({ r, ctx, drawClosed }: { r: Reward; ctx: MemberRewardCtx; d
   const showCode = r.code && (state === "available" || state === "unlocked") && (r.kind === "discount" || r.kind === "partner" || state === "unlocked");
   return (
     <div className={`reward ${state}`} id={`r${r.id}`}>
-      {r.image_url && <RewardImage src={r.image_url} alt={r.partner || r.title} />}
+      {r.image_url && <RewardImage src={r.image_url} extras={r.extra_images ?? []} alt={r.partner || r.title} />}
       <div className="li" style={{ alignItems: "flex-start", gap: 12 }}>
         <span className="ico reward-ico"><Icon name={ICON[r.kind]} /></span>
         <div className="grow">

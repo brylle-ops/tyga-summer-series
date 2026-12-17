@@ -464,6 +464,10 @@ a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.
 .photo-btn .reward-img{margin:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .photo-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%);opacity:.0;transition:opacity .3s;pointer-events:none}
 .photo-hint{position:absolute;right:10px;bottom:10px;z-index:1;padding:6px 12px;border-radius:99px;background:rgba(14,14,14,.72);color:#f4f1ec;font-size:11.5px;font-weight:600;letter-spacing:.5px;transition:opacity .3s,transform .3s}
+.photo-btn .reward-img.slide{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.photo-btn .reward-img.slide.on{opacity:1}
+.lightbox-nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(244,241,236,.14);color:#f4f1ec;font-size:30px;line-height:1;cursor:pointer}
+.lightbox-nav.prev{left:10px}.lightbox-nav.next{right:10px}
 .photo-btn:focus-visible{outline:2px solid #e3cba4;outline-offset:2px}
 @media (any-hover:hover){
   .photo-hint{opacity:0;transform:translateY(6px)}
