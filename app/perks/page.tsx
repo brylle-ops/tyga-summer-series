@@ -93,7 +93,14 @@ function RewardCard({ r, ctx, drawClosed }: { r: Reward; ctx: MemberRewardCtx; d
         {r.how_to && <><dt>How to {r.kind === "draw" ? "enter" : r.kind === "leaderboard" ? "win" : "redeem"}</dt><dd><LinkedText text={r.how_to} /></dd></>}
         {r.expires_on && <><dt>Expires</dt><dd>{dateLabel(r.expires_on)}</dd></>}
       </dl>
-      {showCode && <div className="v-code"><b>{r.code}</b><span className="xs mute">Show at The Yard</span></div>}
+      {showCode && !r.shop_url && <div className="v-code"><b>{r.code}</b><span className="xs mute">Show at The Yard</span></div>}
+      {r.shop_url && state === "available" && (
+        <div className="shop-box">
+          {r.code && <div className="shop-code"><span className="xs mute">Discount code</span><b>{r.code}</b></div>}
+          <a className="btn" href={r.shop_url} target="_blank" rel="noopener noreferrer">Shop now</a>
+          <span className="xs mute">{r.code ? "Tap Shop now and the discount is applied, or enter the code at checkout." : "Opens the shop in a new tab."}</span>
+        </div>
+      )}
       {canEnterDraw(r, ctx, drawClosed) && (
         <form action={enterDraw}><input type="hidden" name="reward" value={r.id} /><button className="btn" type="submit">Enter draw</button></form>
       )}

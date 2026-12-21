@@ -476,6 +476,10 @@ a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.
   .photo-btn:hover .photo-hint,.photo-btn:focus-visible .photo-hint{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.photo-btn .reward-img,.photo-hint,.photo-btn::after{transition:none}.photo-btn:hover .reward-img{transform:none}}
+.shop-box{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:14px;border:2px dashed rgba(29,27,24,.18)}
+.shop-code{display:flex;flex-direction:column;align-items:center;gap:2px}
+.shop-code b{font-family:var(--wm);font-style:italic;letter-spacing:3px;font-size:26px}
+.shop-box .xs{text-align:center}
 .lightbox{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(8,8,8,.92);cursor:zoom-out;animation:lb-in .2s ease}
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .lightbox-x{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(244,241,236,.14);color:#f4f1ec;font-size:28px;line-height:1;cursor:pointer}
