@@ -35,7 +35,9 @@ export default async function Perks({ searchParams }: { searchParams: Promise<{ 
     { key: "major", icon: "star" as IconName, title: "Major prize", note: "The big finale reward", kinds: ["finale"] },
   ];
   const group = GROUPS.find((g) => g.key === q.show);
-  const released = rewards.filter((r) => isReleased(r, ctx.week) && (!group || group.kinds.includes(r.kind)));
+  // An expired discount or partner offer is useless, so it drops off the page the day after it ends.
+  const lapsed = (r: Reward) => (r.kind === "partner" || r.kind === "discount") && !!r.expires_on && r.expires_on < ctx.today;
+  const released = rewards.filter((r) => isReleased(r, ctx.week) && !lapsed(r) && (!group || group.kinds.includes(r.kind)));
   const now = released.filter((r) => r.week === ctx.week);
   const earlier = released.filter((r) => r.week < ctx.week).sort((a, b) => b.week - a.week);
   const upcoming = upcomingTeasers(rewards, ctx.week);
@@ -93,12 +95,12 @@ function RewardCard({ r, ctx, drawClosed }: { r: Reward; ctx: MemberRewardCtx; d
         {r.how_to && <><dt>How to {r.kind === "draw" ? "enter" : r.kind === "leaderboard" ? "win" : "redeem"}</dt><dd><LinkedText text={r.how_to} /></dd></>}
         {r.expires_on && <><dt>Expires</dt><dd>{dateLabel(r.expires_on)}</dd></>}
       </dl>
-      {showCode && !r.shop_url && <div className="v-code"><b>{r.code}</b><span className="xs mute">Show at The Yard</span></div>}
-      {r.shop_url && state === "available" && (
+      {showCode && !r.shop_url && r.kind !== "partner" && <div className="v-code"><b>{r.code}</b><span className="xs mute">Show at The Yard</span></div>}
+      {(r.shop_url || (r.kind === "partner" && r.code)) && state === "available" && (
         <div className="shop-box">
           {r.code && <div className="shop-code"><span className="xs mute">Discount code</span><b>{r.code}</b></div>}
-          <a className="btn" href={r.shop_url} target="_blank" rel="noopener noreferrer">Shop now</a>
-          <span className="xs mute">{r.code ? "Tap Shop now and the discount is applied, or enter the code at checkout." : "Opens the shop in a new tab."}</span>
+          {r.shop_url && <a className="btn" href={r.shop_url} target="_blank" rel="noopener noreferrer">Shop now</a>}
+          <span className="xs mute">{r.shop_url ? (r.code ? "Tap Shop now and the discount is applied, or enter the code at checkout." : "Opens the shop in a new tab.") : "Enter this code at checkout."}</span>
         </div>
       )}
       {canEnterDraw(r, ctx, drawClosed) && (
